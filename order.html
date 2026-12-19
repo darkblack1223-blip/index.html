@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>吳信緯的水果訂購單</title>
+<link rel="icon" href="img/name.png" type="image/png">
+<style>
+body { font-family: "Microsoft JhengHei", sans-serif; text-align: center; margin: 0; }
+nav { background: #eeeeee; padding: 12px; }
+nav a { margin: 0 10px; color: #1565a6; }
+table { border-collapse: collapse; margin: 20px auto; width: auto; font-size: 18px; }
+caption { font-size: 32px; color: #d32f2f; padding: 12px; }
+th, td { border: 1px solid #555; padding: 10px; text-align: center; }
+tr:first-child th { background: #2196f3; color: white; }
+tr:nth-child(odd) { background: #f1f1f1; }
+td img { width: 150px; height: 100px; object-fit: contain; }
+input[type=number] { width: 65px; font-size: 18px; }
+button { font-size: 28px; background: #2196f3; color: white; padding: 10px 24px; border: 1px solid #1565a6; cursor: pointer; }
+footer { background: #dceaf5; margin-top: 30px; padding: 15px; }
+.table-area { overflow-x: auto; }
+#message { white-space: pre-line; }
+</style>
+</head>
+<body>
+<nav><a href="ex2.html">首頁</a><a href="aboutme.html">關於我</a><a href="questionnaire.html">問卷表單</a><a href="order.html">商品訂購單</a></nav>
+<p style="font-size:28px" aria-label="購物車">🛒</p>
+<p>請選擇購買數量，每項限 0～999 件，金額單位為新臺幣。</p>
+<form onsubmit="saveOrder(); return false;">
+<div class="table-area">
+<table>
+<caption>訂購單</caption>
+<tr><th scope="col">品名</th><th scope="col">圖片</th><th scope="col">單價</th><th scope="col">數量</th><th scope="col">小計</th></tr>
+<tr>
+  <td>西瓜</td>
+  <td><img src="img/watermelon.jpg" alt="西瓜"></td>
+  <td><p id="p1">390</p></td>
+  <td><input id="q1" name="q1" type="number" min="0" max="999" step="1" value="0" required aria-label="西瓜數量" oninput="calc();" onchange="calc();"></td>
+  <td><p id="s1">0</p></td>
+</tr>
+<tr>
+  <td>鳳梨</td>
+  <td><img src="img/pineapple.jpg" alt="鳳梨"></td>
+  <td><p id="p2">160</p></td>
+  <td><input id="q2" name="q2" type="number" min="0" max="999" step="1" value="0" required aria-label="鳳梨數量" oninput="calc();" onchange="calc();"></td>
+  <td><p id="s2">0</p></td>
+</tr>
+<tr>
+  <td>荔枝</td>
+  <td><img src="img/lychee.jpg" alt="荔枝"></td>
+  <td><p id="p3">280</p></td>
+  <td><input id="q3" name="q3" type="number" min="0" max="999" step="1" value="0" required aria-label="荔枝數量" oninput="calc();" onchange="calc();"></td>
+  <td><p id="s3">0</p></td>
+</tr>
+<tr><td></td><td></td><td></td><th scope="row">合計</th><td><p id="total" aria-live="polite">0</p></td></tr>
+</table>
+</div>
+<button type="submit">💾 存檔送出</button>
+</form>
+
+<p id="message" role="status"></p>
+
+<footer>學號：4b055016　姓名：吳信緯</footer>
+<script>
+function calc() {
+  // 取得單價及數量，寫法與課堂範例相同。
+  let price1 = Number(document.getElementById("p1").innerText);
+  let price2 = Number(document.getElementById("p2").innerText);
+  let price3 = Number(document.getElementById("p3").innerText);
+  let quantity1 = Number(document.getElementById("q1").value);
+  let quantity2 = Number(document.getElementById("q2").value);
+  let quantity3 = Number(document.getElementById("q3").value);
+
+  // 不合法的數量不加入計算，送出時由表單檢查。
+  if (!Number.isInteger(quantity1) || quantity1 < 0 || quantity1 > 999) quantity1 = 0;
+  if (!Number.isInteger(quantity2) || quantity2 < 0 || quantity2 > 999) quantity2 = 0;
+  if (!Number.isInteger(quantity3) || quantity3 < 0 || quantity3 > 999) quantity3 = 0;
+
+  // 計算小計及合計。
+  let subtotal1 = price1 * quantity1;
+  let subtotal2 = price2 * quantity2;
+  let subtotal3 = price3 * quantity3;
+  let total = subtotal1 + subtotal2 + subtotal3;
+
+  // 顯示計算結果。
+  document.getElementById("s1").innerText = subtotal1;
+  document.getElementById("s2").innerText = subtotal2;
+  document.getElementById("s3").innerText = subtotal3;
+  document.getElementById("total").innerText = total;
+  document.getElementById("message").innerText = "";
+}
+
+// 存檔需要另外使用 JavaScript 產生文字檔。
+function saveOrder() {
+  calc();
+  if (Number(document.getElementById("total").innerText) === 0) {
+    document.getElementById("message").innerText = "請至少選購一件商品。";
+    return;
+  }
+  let text = "水果訂購單\n";
+  text += "西瓜：" + document.getElementById("q1").value + " 件，小計 " + document.getElementById("s1").innerText + " 元\n";
+  text += "鳳梨：" + document.getElementById("q2").value + " 件，小計 " + document.getElementById("s2").innerText + " 元\n";
+  text += "荔枝：" + document.getElementById("q3").value + " 件，小計 " + document.getElementById("s3").innerText + " 元\n";
+  text += "合計：" + document.getElementById("total").innerText + " 元\n學號：4b055016　姓名：吳信緯";
+  let file = new Blob(["\uFEFF" + text], { type: "text/plain;charset=utf-8" });
+  let url = URL.createObjectURL(file);
+  let link = document.createElement("a");
+  link.href = url;
+  link.download = "訂購單.txt";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  document.getElementById("message").innerText = "已產生訂單，請確認瀏覽器下載紀錄。";
+}
+</script>
+</body>
+</html>
+
+
+
+
