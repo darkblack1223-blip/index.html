@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="author" content="吳信緯">
+  <title>南臺汽機車大展｜吳信緯的車展筆記</title>
+  <link rel="icon" href="img/name.png" type="image/png">
+  <link rel="stylesheet" href="css/ex11-w3.css">
+  <script src="js/ex11-w3.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { max-width: 980px; margin: auto; padding-top: 48px; font-family: "Microsoft JhengHei", sans-serif; color: #222; }
+    h1, h2, h3 { font-family: inherit; letter-spacing: normal; }
+    p { line-height: 1.95; }
+    figure { margin: 0; }
+    figcaption { padding: 8px 0; font-size: 13px; color: #555; line-height: 1.7; }
+    section { scroll-margin-top: 56px; }
+    .page-nav { left: 0; right: 0; margin: auto; max-width: 980px; }
+    .page-nav a { font-size: 15px; }
+    .slides { position: relative; margin: 0; }
+    .slide-stage { height: 380px; padding: 12px 12px 50px; background: #ececec; display: flex; align-items: center; justify-content: center; }
+    .poster-full { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+    .image-label { padding: 8px 12px; color: white; background: rgba(0,0,0,.78); width: 100%; font-size: 15px; }
+    .poster-crop { position: relative; overflow: hidden; background: #eee; }
+    .poster-crop img { position: absolute; display: block; max-width: none; height: auto; }
+    /* 以 CSS 顯示同一張海報的局部，不改動原圖。 */
+    .crop-gallery { aspect-ratio: 449 / 276; }
+    .crop-gallery img { width: 119.1537%; left: -6.2361%; top: -94.2029%; }
+    .crop-front { aspect-ratio: 310 / 100; }
+    .crop-front img { width: 172.5806%; left: -3.8710%; top: -538%; }
+    .crop-car { aspect-ratio: 2 / 1; }
+    .crop-car img { width: 438.5246%; left: -203.2787%; top: -429.5082%; }
+    .crop-color { aspect-ratio: 2 / 1; }
+    .crop-color img { width: 477.6786%; left: -225%; top: -667.8571%; }
+    .crop-bike { aspect-ratio: 2 / 1; }
+    .crop-bike img { width: 477.6786%; left: -30.3571%; top: -571.4286%; }
+    .slide-stage .crop-gallery { width: min(100%, 510px); }
+    .slide-stage .crop-front { width: min(100%, 620px); }
+    .article-text p { font-size: 17px; }
+    .article-text h2 { font-size: 24px; margin-top: 28px; }
+    .article-section::after { content: ""; display: block; clear: both; }
+    .photo-center { max-width: 400px; margin: 24px auto; }
+    .photo-center img { display: block; width: 100%; }
+    .photo-left { float: left; width: 38%; margin: 5px 24px 14px 0; }
+    .photo-right { float: right; width: 38%; margin: 5px 0 14px 24px; }
+    .emphasis-one { margin: 24px 0; padding: 16px; border: 1px solid #d8b3b3; border-left: 6px solid #b53535; border-radius: 8px; background: #fff1f1; }
+    .emphasis-two { margin: 30px 18px; padding: 24px 28px; border: 2px dashed #9aa6b0; border-radius: 16px; background: #f2f5f7; }
+    .my-quote { margin: 24px 12px; padding: 16px 24px; border-left: 5px solid #555; background: #f1f1f1; line-height: 1.9; }
+    .photo-cards { grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 16px; }
+    .photo-cards p { margin: 10px 0 0; }
+    .photo-cards figcaption { padding: 5px 0; }
+    .small-note { font-size: 13px; color: #555; }
+    footer { background: #ddd; padding: 22px 16px; text-align: center; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #b53535; outline-offset: 3px; }
+    @media(max-width:600px) {
+      .page-nav a { padding: 12px 9px; font-size: 14px; }
+      .photo-left, .photo-right { float: none; width: 100%; margin: 16px auto; }
+      .emphasis-two, .my-quote { margin-left: 0; margin-right: 0; padding: 16px; }
+      .slide-stage { height: 310px; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body id="home" class="w3-content">
+  <!-- 導覽列：沿用 The Band 模板的固定頂端導覽。 -->
+  <nav class="w3-top w3-bar w3-black page-nav" aria-label="文章導覽">
+    <a href="#home" class="w3-bar-item w3-button">首頁</a>
+    <a href="#about" class="w3-bar-item w3-button">車展介紹</a>
+    <a href="#members" class="w3-bar-item w3-button">圖片紀錄</a>
+    <a href="#contact" class="w3-bar-item w3-button">觀展心得</a>
+  </nav>
+
+  <!-- 輪播：完整海報與海報局部，使用同一張原始上傳圖片。 -->
+  <div aria-label="車展海報輪播">
+    <figure class="slides w3-display-container">
+      <div class="slide-stage"><img class="poster-full" src="img/ex11-carshow-poster.png" alt="南臺科技大學汽機車大展海報，標示2026年12月5日，包含汽車與機車拼貼照片"></div>
+      <figcaption class="w3-display-bottomleft image-label">南臺汽機車大展｜2026.12.5 活動海報</figcaption>
+    </figure>
+    <figure class="slides w3-display-container" style="display:none">
+      <div class="slide-stage"><div class="poster-crop crop-gallery"><img src="img/ex11-carshow-poster.png" alt="活動海報中的汽車與機車照片拼貼局部"></div></div>
+      <figcaption class="w3-display-bottomleft image-label">海報局部｜從汽車到機車的多種車款</figcaption>
+    </figure>
+    <figure class="slides w3-display-container" style="display:none">
+      <div class="slide-stage"><div class="poster-crop crop-front"><img src="img/ex11-carshow-poster.png" alt="活動海報下方的紅色超跑局部畫面"></div></div>
+      <figcaption class="w3-display-bottomleft image-label">海報局部｜紅色超跑的車身線條</figcaption>
+    </figure>
+  </div>
+  <p class="w3-center"><button id="slide-toggle" class="w3-button w3-light-grey" type="button" aria-pressed="false">暫停輪播</button></p>
+
+  <main>
+    <article class="article-text">
+      <!-- About：改成有日期與作者的部落格文章。 -->
+      <section id="about" class="w3-container w3-padding-32">
+        <h1 class="w3-center">南臺汽機車大展</h1>
+        <p class="w3-center">日期：<time datetime="2026-12-05">2026年12月5日</time>｜地點：南臺科技大學｜作者：吳信緯</p>
+        <p class="small-note">本文先依提供的活動海報整理為文章草稿，實際參觀經過與心得待本人確認。圖片使用該海報及其局部畫面。</p>
+        <section class="article-section">
+          <h2>一、從一張海報開始認識車展</h2>
+          <p>這篇活動筆記以12月5日的南臺科技大學汽機車大展為主題。提供的海報用黑色、紅色和白色搭配，呈現汽機車活動的速度感。畫面中除了醒目的活動名稱，還放入不同汽車與機車的照片，讓讀者在閱讀之前，就能先對這次主題留下印象。我想用這篇文章，把圖片中值得注意的細節整理出來，也記錄自己對汽機車設計的想法。</p>
+          <p>對我而言，認識車展不一定要從艱深的規格開始。車身顏色、外觀線條、燈具形狀和不同車款的用途，都是容易理解的觀察方向。把這些細節與日常看到的交通工具比較，就能發現每一種設計都有不同的表達方式。這也是我選擇車展作為部落格主題的原因，希望透過文字說明，讓圖片不只是好看，也能帶出自己的思考。</p>
+        </section>
+        <figure class="photo-center">
+          <div class="w3-display-container">
+            <img src="img/ex11-carshow-poster.png" alt="南臺汽機車大展完整海報">
+            <div class="w3-display-bottomleft image-label">活動主題｜南臺汽機車大展</div>
+          </div>
+          <figcaption>圖片一：提供的活動海報，置中呈現；活動日期為2026年12月5日。</figcaption>
+        </figure>
+        <div class="emphasis-one w3-round">
+          <strong>觀察重點：</strong>從外觀、色彩與用途三個方向認識車款，讓文字敘述與圖片互相補充。
+        </div>
+        <section class="article-section">
+          <h2>二、紅色超跑與不同的車身線條</h2>
+          <figure class="photo-left">
+            <div class="w3-display-container">
+              <div class="poster-crop crop-car"><img src="img/ex11-carshow-poster.png" alt="海報上方照片列中的紅色超跑局部"></div>
+              <div class="w3-display-bottomleft image-label">海報局部｜紅色超跑</div>
+            </div>
+            <figcaption>圖片二：海報中的紅色超跑，圖片靠左、文字位於右側。</figcaption>
+          </figure>
+          <p>在海報中的汽車畫面裡，紅色超跑是很容易吸引注意的部分。鮮明的顏色配上較低的車身，會讓人先留意整體輪廓，再慢慢觀察車頭、車燈與輪圈的搭配。我不想只用「很帥」兩個字描述它，而是試著說明，哪些視覺元素讓這類車款看起來與一般日常用車不同。</p>
+          <p>海報也出現其他不同外型與配色的車輛。有些畫面著重車身整體，有些則透過彩色塗裝展現個性。這讓我想到，車展除了展示交通工具，也能讓人看見設計與喜好的差異。即使不熟悉品牌或性能，也可以從自己最直觀的感受開始，找出喜歡的配色、比例與造型，再進一步了解背後的用途。</p>
+        </section>
+        <section class="article-section">
+          <h2>三、機車與改裝車的另一種魅力</h2>
+          <figure class="photo-right">
+            <div class="w3-display-container">
+              <div class="poster-crop crop-bike"><img src="img/ex11-carshow-poster.png" alt="海報左側照片中的機車局部畫面"></div>
+              <div class="w3-display-bottomleft image-label">海報局部｜機車展示</div>
+            </div>
+            <figcaption>圖片三：海報中的機車，圖片靠右、文字位於左側。</figcaption>
+          </figure>
+          <p>除了汽車，這張海報也保留了不少機車的畫面。機車的車身面積較小，配色、車頭與座墊的變化就更容易集中在同一個視線範圍內。我覺得，把汽車與機車放在同一篇文章中介紹，可以讓讀者比較兩種交通工具在造型上的差別，也能讓車展主題更完整。</p>
+          <p>觀察改裝風格時，我最想了解的是車主如何選擇配件與顏色，以及整體搭配想呈現什麼感覺。不過，圖片能提供的資訊有限，不能只憑外觀就判斷車輛的性能或改裝內容。寫文章時，把看得見的細節描述清楚，並保留還需要詢問與確認的部分，比加入沒有根據的規格更適合這次記錄。</p>
+        </section>
+        <aside class="emphasis-two w3-round-large">
+          <strong>我的記錄方式</strong><br>
+          先寫圖片中可以看見的內容，再補上個人感受。對車款型號、性能或改裝項目有疑問時，應另外確認，不只靠照片猜測。
+        </aside>
+      </section>
+
+      <!-- Members：沿用模板的三欄排列，改成車展圖片介紹。 -->
+      <section id="members" class="w3-container w3-padding-32">
+        <h2 class="w3-center">車展圖片紀錄</h2>
+        <p class="w3-center small-note">以下三張為同一張海報的局部展示。</p>
+        <div class="w3-grid w3-center photo-cards">
+          <figure><div class="poster-crop crop-car"><img src="img/ex11-carshow-poster.png" alt="海報中的紅色超跑局部"></div><p>紅色超跑</p><figcaption>留意車身輪廓與燈具造型。</figcaption></figure>
+          <figure><div class="poster-crop crop-color"><img src="img/ex11-carshow-poster.png" alt="海報中黃粉色塗裝汽車的局部"></div><p>彩色塗裝</p><figcaption>不同配色展現不同風格。</figcaption></figure>
+          <figure><div class="poster-crop crop-bike"><img src="img/ex11-carshow-poster.png" alt="海報中的機車局部"></div><p>機車展示</p><figcaption>比較汽車與機車的外型特色。</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- Contact：改為心得與作者資訊，不使用假的聯絡資料或送出表單。 -->
+      <section id="contact" class="w3-container w3-padding-32 article-section">
+        <h2 class="w3-center">四、把圖片變成一段有內容的記錄</h2>
+        <p>整理這篇車展筆記，讓我練習的不只是網頁排版，也包括如何選擇重點與安排文章順序。從活動介紹開始，再把汽車、機車與個人觀察分成幾個段落，閱讀起來會比一次放上很多圖片更有方向。圖片是輔助說明，文字則負責把觀察串起來，兩者互相配合，才能讓讀者理解這篇文章想表達的內容。</p>
+        <p>我希望之後能再補上自己在現場拍攝的原始照片，以及當天最有印象的車款和真實經過。這樣的文章才不只是整理活動資料，也能留下屬於自己的記憶。無論讀者是否熟悉汽機車，都可以先從一張照片、一種配色或一個造型開始，慢慢找到讓自己感興趣的地方。</p>
+        <blockquote class="my-quote">「不只看見車輛，也練習看見設計背後不同的想法。」</blockquote>
+        <p class="w3-center">作者：吳信緯｜學號：4b055016</p>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <p>南臺汽機車大展｜吳信緯 4b055016</p>
+    <p><a href="#home">回到最上方</a>｜<a href="ex2.html">網站首頁</a></p>
+    <p class="small-note">版型依提供的 The Band 模板改寫，使用 <a href="https://www.w3schools.com/w3css/default.asp">W3.CSS</a>。</p>
+  </footer>
+  <script>
+    // 沿用模板的 W3.js 輪播，每 3.5 秒切換一次。
+    var paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var carSlides = w3.slideshow('.slides', paused ? 0 : 3500);
+    var toggle = document.getElementById('slide-toggle');
+    if (paused) toggle.textContent = '播放輪播';
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.onclick = function () {
+      if (paused) {
+        carSlides.milliseconds = 3500;
+        carSlides.start();
+        toggle.textContent = '暫停輪播';
+      } else {
+        window.clearTimeout(carSlides.timeout);
+        toggle.textContent = '播放輪播';
+      }
+      paused = !paused;
+      toggle.setAttribute('aria-pressed', String(paused));
+    };
+  </script>
+</body>
+</html>
