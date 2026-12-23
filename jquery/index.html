@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/6/w3.css">
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+$(document).ready(function()
+{
+    $("#flip1").click(function(){
+        $("#panel1").slideToggle("slow");
+    });
+
+    $("#flip2").click(function(){
+        $("#panel2").slideToggle("slow");
+    });
+
+    $("#flip3").click(function(){
+        $("#panel3").slideToggle("slow");
+    });
+});
+</script>
+
+<style>
+#panel1, #panel2, #panel3 {
+  padding: 5px;
+  text-align: center;
+  background-color: #ADD8E6;
+  border: solid 1px #c3c3c3;
+}
+
+#panel1, #panel2, #panel3 {
+  padding: 50px;
+  display: none;
+}
+
+#flip1, #flip2, #flip3 {
+  padding: 5px;
+  text-align: center;
+  background-color: #ADD8E6;
+  border: solid 1px #c3c3c3;
+}
+</style>
+</head>
+<body>
+
+<div id="flip1" class="w3-text-red">Q1.今天天氣如何?</div>
+<div id="panel1" class="w3-pale-red">今天很冷!</div>
+
+<div id="flip2"class="w3-text-blue">Q1.午餐吃什麼?</div>
+<div id="panel2"class="w3-pale-blue">蛋餅!</div>
+
+<div id="flip3"class="w3-text-yellow">Q1.哪時候回家?</div>
+<div id="panel3"class="w3-pale-yellow">12點!</div>
+
+</body>
+</html>
