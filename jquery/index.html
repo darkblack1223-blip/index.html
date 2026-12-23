@@ -2,6 +2,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://www.w3schools.com/w3css/6/w3.css">
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
@@ -41,6 +42,20 @@ $(document).ready(function()
   background-color: #ADD8E6;
   border: solid 1px #c3c3c3;
 }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+}
+
+.student-info {
+  margin-top: auto;
+  padding: 12px 16px;
+  text-align: left;
+}
 </style>
 </head>
 <body>
@@ -53,6 +68,12 @@ $(document).ready(function()
 
 <div id="flip3"class="w3-text-yellow">Q1.哪時候回家?</div>
 <div id="panel3"class="w3-pale-yellow">12點!</div>
+
+<footer class="student-info">
+  <div>班級:電商延修</div>
+  <div>姓名:吳信緯</div>
+  <div>學號:4b055016</div>
+</footer>
 
 </body>
 </html>
